@@ -1,0 +1,872 @@
+# PROJECT: LOCKIN
+## A Minimalist Personal Productivity Desk Display
+
+Act as a senior full-stack frontend developer, software architect and UI/UX designer.
+
+Build a complete, functional, responsive Progressive Web Application (PWA) named **LockIn**.
+
+LockIn is a personal productivity application designed to help me manage customizable study challenges, track daily tasks, monitor completion and stay consistent with my Python and DSA job preparation.
+
+The application will run primarily on my Android phone in landscape mode. It will be hosted on GitHub and installed on my phone as a PWA.
+
+IMPORTANT:
+- Build a real, working application, not just a visual prototype.
+- Follow the UI and functionality requirements carefully.
+- Do not introduce unnecessary features.
+- Prioritize simplicity, responsiveness and functionality.
+- Make the code clean, modular and maintainable.
+
+---
+
+# 1. TECHNOLOGY STACK
+
+Use the following technologies:
+
+- React
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- Lucide React for icons
+- IndexedDB for persistent application data
+- Tesseract.js for image-based text extraction
+- PWA support using a web app manifest and service worker
+
+Requirements:
+
+1. No backend required.
+2. No paid APIs or subscriptions.
+3. No API keys.
+4. Application must work offline after initial installation and successful caching.
+5. Application must be installable on Android.
+6. Must support GitHub Pages deployment.
+7. All task data must persist locally.
+8. Use reusable React components and organized code.
+9. Use client-side image processing.
+10. Avoid unnecessary dependencies.
+
+---
+
+# 2. APPLICATION DESIGN AND THEME
+
+The visual design is one of the most important requirements.
+
+The application should have a premium, minimalist desk-display appearance.
+
+Use these references:
+- My original hand-drawn UI sketches.
+- Minimal digital clock interfaces.
+- The PhoneBox-style interface shared as a visual reference.
+- The four approved LockIn UI concepts.
+
+## Color palette
+
+- Background: #000000 (pure black).
+- Primary text: #FFFFFF.
+- Secondary text: #888888.
+- Primary accent: #A8E6CF (soft mint green).
+- Secondary accent: #B9A7E8 (muted lavender).
+- Optional highlight: #E8B96B (soft amber).
+
+## Design rules
+
+- Pure black background throughout the application.
+- No gradients.
+- No excessive glowing effects.
+- No unnecessary shadows.
+- Avoid excessive rounded cards.
+- Use thin, subtle borders and dividers.
+- Elegant typography.
+- Generous spacing.
+- Subtle transitions.
+- Minimal icons.
+- Avoid visual clutter.
+
+The application should look like a beautiful digital clock and information display, not a conventional productivity dashboard.
+
+Maintain the same visual language across all screens.
+
+---
+
+# 3. RESPONSIVE LANDSCAPE DESIGN
+
+The application is primarily intended for landscape use on Android phones.
+
+The interface must adapt to different phone screen sizes.
+
+## Main layout
+
+The home screen should follow the structure of my original sketch:
+
+LEFT SECTION:
+- Application name: LockIn.
+- Current weekday and date.
+- Large live digital clock.
+- Small challenge day indicator.
+- Daily completion information.
+
+RIGHT SECTION:
+- Monthly calendar.
+- Month and year.
+- Previous and next month navigation.
+- Selected date.
+- Small completion indicators.
+
+When a date is selected, its corresponding tasks should be accessible without losing the calendar context.
+
+## Responsive requirements
+
+- Use CSS Flexbox and Grid.
+- Use CSS clamp() for responsive typography.
+- Use flexible widths and viewport-relative sizing.
+- Support Android safe-area insets.
+- Prevent horizontal overflow.
+- Keep essential content visible.
+- Avoid fixed dimensions for the main layout.
+- Maintain consistent visual proportions.
+- Support both portrait and landscape fallback layouts.
+- Request landscape orientation where browser support allows.
+- Do not assume orientation locking is guaranteed.
+- Support fullscreen display where available.
+
+Test the design at these viewport sizes:
+
+- 640 × 360
+- 720 × 400
+- 800 × 360
+- 854 × 480
+- 960 × 540
+- 1280 × 720
+
+These are testing dimensions, not fixed layout dimensions.
+
+The application must remain usable on smaller screens without clipping content.
+
+---
+
+# 4. HOME SCREEN – CLOCK AND CALENDAR
+
+This is the default screen when the application opens.
+
+## A. Digital Clock
+
+Display:
+
+- Current hours.
+- Current minutes.
+- Live seconds.
+- AM/PM indicator.
+- Current weekday.
+- Current date.
+
+Requirements:
+
+- Use the device's local time.
+- Update automatically every second.
+- Use large, elegant typography.
+- Keep the clock visually dominant.
+- Ensure the clock scales appropriately on different screens.
+
+## B. Monthly Calendar
+
+Display a complete monthly calendar.
+
+Include:
+
+- Month and year.
+- Previous month navigation.
+- Next month navigation.
+- Weekday headings.
+- Correct calendar dates.
+- Highlighted selected date.
+- Subtle mint-green indicators for dates with recorded task activity.
+
+Calendar functionality:
+
+1. Allow selecting any date.
+2. Allow navigating between months.
+3. Allow viewing previous dates.
+4. Allow viewing future dates.
+5. Show the corresponding challenge day when the date belongs to an active challenge.
+6. Selecting a date must display its corresponding task information.
+7. Previously completed tasks must remain saved and visible.
+
+Use correct date calculations, including month boundaries and leap years.
+
+The selected date should be clearly distinguishable without using excessive colors.
+
+---
+
+# 5. CUSTOMIZABLE CHALLENGE SYSTEM
+
+Do not hardcode the application to a 50-day challenge.
+
+The user must be able to create and customize challenges.
+
+Inside Settings, create a Challenge Settings section.
+
+Allow the user to configure:
+
+- Challenge name.
+- Challenge start date.
+- Challenge duration.
+- Challenge end date (calculated automatically).
+
+Examples:
+
+- 30-day challenge.
+- 50-day challenge.
+- 60-day challenge.
+- 90-day challenge.
+- Any other positive number of days.
+
+Example:
+
+Challenge name: Python + DSA
+Start date: December 8, 2026
+Duration: 50 days
+
+The application should automatically calculate:
+
+- Day 1 = December 8.
+- Day 2 = December 9.
+- Day 3 = December 10.
+- Continue until the final challenge day.
+
+Requirements:
+
+- The challenge duration must be configurable.
+- The start date must be configurable.
+- Calendar dates must map correctly to challenge day numbers.
+- The challenge end date must be calculated automatically.
+- Dates outside the challenge duration must not receive challenge day numbers.
+- Support editing challenge settings.
+- Preserve existing progress when changing settings where possible.
+- Warn the user before making changes that could affect existing challenge data.
+
+Do not assume the challenge always starts on December 8 or lasts 50 days. Those are only example values.
+
+---
+
+# 6. DAILY TASK MANAGEMENT
+
+When the user selects a date from the calendar, display the tasks assigned to that date.
+
+Example:
+
+Selected date: December 10, 2026
+
+Challenge Day: Day 3
+
+Divide the tasks into two categories.
+
+## A. DSA Tasks
+
+Display:
+
+- DSA topic.
+- Individual DSA problems.
+- Completion checkboxes.
+- Assigned points.
+
+## B. Python Tasks
+
+Display:
+
+- Python topic.
+- Individual Python learning tasks.
+- Completion checkboxes.
+- Assigned points.
+
+Each task must contain:
+
+- Unique task ID.
+- Task title.
+- Category (DSA or Python).
+- Completion status.
+- Point value.
+
+## Manual task management
+
+The user must be able to:
+
+- Add a DSA task.
+- Add a Python task.
+- Edit a task.
+- Delete a task.
+- Change a task's category.
+- Assign a task to a particular challenge day.
+- Change its point value.
+- Mark a task completed.
+- Mark a completed task incomplete.
+
+Task completion must update progress and points immediately.
+
+Do not automatically mark tasks as completed.
+
+Keep task management simple and intuitive.
+
+---
+
+# 7. IMAGE-BASED TASK UPLOAD
+
+This is an important feature of LockIn.
+
+I want to upload an image containing my complete day-wise study plan instead of manually entering every task.
+
+Create an Upload Tasks section inside Settings.
+
+## Supported formats
+
+- JPG
+- JPEG
+- PNG
+
+## Image processing
+
+Use Tesseract.js for browser-based OCR.
+
+Do not require paid APIs.
+
+After the user uploads an image, perform the following steps:
+
+### Step 1: Upload
+
+Allow the user to select an image from their phone or computer.
+
+Display an image preview.
+
+### Step 2: Extract text
+
+Use OCR to recognize the text in the uploaded image.
+
+Try to identify:
+
+- Day 1, Day 2, Day 3, etc.
+- DSA topics.
+- DSA problems.
+- Python topics.
+- Python learning tasks.
+
+### Step 3: Organize extracted tasks
+
+Separate the recognized tasks by challenge day.
+
+For example:
+
+Day 1:
+- DSA: Two Sum.
+- DSA: Running Sum of 1D Array.
+- Python: Pattern Printing.
+
+Day 2:
+- DSA: Move Zeroes.
+- DSA: Best Time to Buy and Sell Stock.
+- Python: Loops and Conditions.
+
+Day 3:
+- DSA: Contains Duplicate.
+- Python: Lists and Tuples.
+
+These are examples of the expected organization, not fixed tasks.
+
+### Step 4: Preview and edit
+
+Before assigning tasks, show a preview.
+
+Allow the user to:
+
+- Edit extracted text.
+- Change task categories.
+- Add missing tasks.
+- Delete incorrect tasks.
+- Correct day numbers.
+- Assign point values.
+
+OCR results may contain errors, so never automatically save extracted tasks without user confirmation.
+
+### Step 5: Assign tasks
+
+After confirmation:
+
+- Assign Day 1 tasks to challenge Day 1.
+- Assign Day 2 tasks to challenge Day 2.
+- Continue accordingly.
+- Calculate their corresponding calendar dates using the challenge start date.
+
+If the uploaded plan contains more days than the configured challenge duration, warn the user.
+
+If OCR cannot recognize the image properly, show an error and allow manual entry.
+
+### Important storage requirement
+
+Store the extracted task data in IndexedDB.
+
+Do not depend on keeping the original image permanently.
+
+The application must continue working even after the uploaded image is removed from the browser's temporary file selection.
+
+---
+
+# 8. NO CHALLENGE STATE
+
+When a user selects a date that has no tasks assigned, display:
+
+"No Challenge"
+
+Below it, display:
+
+"No tasks assigned for this day."
+
+This state should appear when:
+
+- The selected challenge day has no tasks.
+- The selected date is outside the active challenge.
+- No challenge has been created yet.
+
+Do not display empty checklists.
+
+Do not display misleading completion percentages.
+
+Keep this screen minimalist and centered.
+
+Use elegant typography and subtle text colors.
+
+---
+
+# 9. DAILY COMPLETION SYSTEM
+
+Whenever tasks are completed, calculate the daily completion percentage dynamically.
+
+Example:
+
+Day 3 of 50
+
+DSA:
+2 / 3 completed
+
+Python:
+2 / 3 completed
+
+Total:
+4 / 6 completed
+
+Overall completion:
+66.67%
+
+Points earned:
+40
+
+Calculation:
+
+Completion Percentage = (Completed Tasks / Total Tasks) × 100
+
+Requirements:
+
+- Calculate DSA completion separately.
+- Calculate Python completion separately.
+- Calculate total completion.
+- Calculate points earned.
+- Update automatically whenever task status changes.
+- If there are no tasks, show No Challenge instead of calculating a percentage.
+
+---
+
+# 10. POINTS SYSTEM
+
+Implement a simple points system.
+
+Default point value:
+
+10 points per task.
+
+Requirements:
+
+- Every task has an assigned point value.
+- Points are awarded only after completing a task.
+- Unchecking a task removes its points.
+- Editing a task should preserve completion where appropriate.
+- Deleting a task should recalculate points.
+- Daily points must update automatically.
+- Overall challenge points must update automatically.
+
+Display points in:
+
+- Daily task screen.
+- Daily summary.
+- Completion history.
+
+Do not add leaderboards, unnecessary achievements or social features.
+
+---
+
+# 11. SETTINGS SCREEN
+
+The Settings screen should contain the following sections:
+
+## A. Challenge Settings
+
+Allow customization of:
+
+- Challenge name.
+- Start date.
+- Duration.
+- Automatically calculated end date.
+
+## B. Summary
+
+Display overall challenge progress.
+
+Include:
+
+- Challenge name.
+- Total challenge days.
+- Completed days.
+- Total assigned tasks.
+- Completed tasks.
+- Overall completion percentage.
+- Total points earned.
+- DSA completion.
+- Python completion.
+
+All values must be calculated dynamically.
+
+## C. History
+
+Display a vertically scrollable list of all challenge days.
+
+Each row should contain:
+
+- Challenge day number.
+- Actual calendar date.
+- DSA completed / total.
+- Python completed / total.
+- Completion percentage.
+- Points earned.
+
+Selecting a history entry must open the corresponding day and show its saved tasks.
+
+Historical data must never be overwritten simply because the user opens a previous date.
+
+Example:
+
+- Day 3 is completed on December 10.
+- The user opens the application on December 15.
+- The user selects December 10.
+- LockIn must show the exact saved completion state for December 10.
+
+Do not replace old task information with current task information.
+
+## D. Upload Tasks
+
+Allow users to:
+
+- Upload a study plan image.
+- Extract text using OCR.
+- Preview extracted tasks.
+- Edit extracted tasks.
+- Confirm task assignments.
+- Save tasks to the appropriate challenge days.
+
+## E. Data Backup
+
+Provide:
+
+- Export application data.
+- Import previously exported data.
+- Confirm before replacing existing data during import.
+
+Use a suitable JSON backup format.
+
+All these sections must remain inside Settings.
+
+---
+
+# 12. NAVIGATION AND USER EXPERIENCE
+
+Keep navigation minimal.
+
+The application should provide access to:
+
+1. Clock and Calendar.
+2. Selected Date Tasks.
+3. Settings.
+
+Inside Settings, provide access to:
+
+- Challenge Settings.
+- Summary.
+- History.
+- Upload Tasks.
+- Data Backup.
+
+Do not create a large conventional dashboard.
+
+Do not add a cluttered bottom navigation bar.
+
+Use subtle navigation controls, simple transitions and clear back navigation.
+
+The default screen must always be the clock and calendar.
+
+---
+
+# 13. DATA STORAGE AND PERSISTENCE
+
+This is extremely important.
+
+All data must remain available after closing the application or restarting the phone.
+
+Use IndexedDB as the primary persistent storage mechanism.
+
+Store:
+
+- Challenge configuration.
+- Challenge start date.
+- Challenge duration.
+- Challenge name.
+- Day-wise task assignments.
+- DSA tasks.
+- Python tasks.
+- Task descriptions.
+- Task IDs.
+- Task categories.
+- Completion status.
+- Assigned points.
+- Historical task information.
+- Daily completion information.
+
+Important data rules:
+
+1. Never use temporary React state as the only storage.
+2. Save changes immediately after task completion.
+3. Preserve historical progress.
+4. Avoid duplicate tasks during repeated image imports.
+5. Ensure that editing one day does not accidentally modify another day.
+6. Handle application reloads safely.
+7. Include backup and restore functionality.
+
+---
+
+# 14. PWA AND GITHUB DEPLOYMENT
+
+The application must be installable on Android.
+
+Implement:
+
+- Web app manifest.
+- Appropriate application name and short name.
+- Application icons.
+- Service worker.
+- Offline caching.
+- Standalone display mode.
+- Appropriate theme color.
+- GitHub Pages compatible configuration.
+
+Requirements:
+
+- The app must work through HTTPS deployment.
+- Configure the Vite base path appropriately for GitHub Pages.
+- Ensure that assets load correctly after deployment.
+- Ensure that routing works after refresh.
+- Do not claim the app works offline until the required resources have been cached successfully.
+
+Provide clear README instructions for:
+
+1. Installing dependencies.
+2. Running locally.
+3. Building the production version.
+4. Deploying to GitHub Pages.
+5. Installing the PWA on Android.
+
+---
+
+# 15. PROJECT STRUCTURE
+
+Use a clean and modular project structure.
+
+Suggested structure:
+
+src/
+  components/
+    Clock.jsx
+    Calendar.jsx
+    DailyTasks.jsx
+    TaskItem.jsx
+    NoChallenge.jsx
+    Navigation.jsx
+
+  pages/
+    Home.jsx
+    Settings.jsx
+    ChallengeSettings.jsx
+    Summary.jsx
+    History.jsx
+    UploadTasks.jsx
+
+  hooks/
+    useClock.js
+    useChallenge.js
+    useTasks.js
+
+  services/
+    database.js
+    ocrService.js
+    backupService.js
+
+  utils/
+    dateUtils.js
+    progressUtils.js
+    taskParser.js
+
+  styles/
+    global.css
+    clock.css
+    calendar.css
+    tasks.css
+    settings.css
+    history.css
+
+  App.jsx
+  main.jsx
+
+public/
+  icons/
+  manifest.json
+
+Also include:
+
+- package.json
+- vite.config.js
+- README.md
+- Service worker configuration.
+
+You may improve the structure if necessary.
+
+---
+
+# 16. DEVELOPMENT WORKFLOW
+
+Follow this development sequence:
+
+1. Inspect the repository and existing files.
+2. Set up React and Vite if necessary.
+3. Build the global black minimalist design.
+4. Implement the live clock.
+5. Implement the responsive monthly calendar.
+6. Implement the customizable challenge system.
+7. Implement challenge date calculations.
+8. Implement manual task management.
+9. Implement image uploading.
+10. Implement OCR text extraction.
+11. Implement the OCR preview and editing interface.
+12. Implement task assignment.
+13. Implement task completion and points.
+14. Implement the No Challenge state.
+15. Implement Settings.
+16. Implement Summary.
+17. Implement History.
+18. Implement persistent IndexedDB storage.
+19. Implement backup and restore.
+20. Implement PWA support.
+21. Test all functionality.
+22. Fix bugs and improve responsive behaviour.
+
+Do not stop after building the first screen.
+
+Build the complete application.
+
+Do not leave important features as placeholder buttons.
+
+If a feature cannot be implemented as requested, explain the limitation and provide the closest functional alternative.
+
+---
+
+# 17. FINAL ACCEPTANCE TESTS
+
+Before declaring the project complete, verify all the following:
+
+### Clock and Calendar
+- Clock displays correct local time.
+- Seconds update every second.
+- Calendar dates are correct.
+- Month navigation works.
+- Selecting dates works.
+
+### Challenge
+- User can create a challenge.
+- User can configure the start date.
+- User can configure any positive duration.
+- End date is calculated correctly.
+- Day numbers map correctly to calendar dates.
+
+### Tasks
+- User can manually add tasks.
+- User can edit and delete tasks.
+- User can separate DSA and Python tasks.
+- User can complete and uncomplete tasks.
+- Task changes persist after reload.
+
+### Image Upload
+- JPG, JPEG and PNG upload successfully.
+- OCR extracts readable text.
+- Tasks are separated by day where identifiable.
+- DSA and Python categories are identified where possible.
+- User can correct OCR mistakes.
+- User must confirm before saving.
+- Tasks are assigned to the correct challenge dates.
+
+### No Challenge
+- Dates without tasks display "No Challenge".
+- Dates outside the challenge display an appropriate empty state.
+- No incorrect completion percentage is displayed.
+
+### Progress
+- Completion percentages are correct.
+- Points are awarded correctly.
+- Points are removed when tasks are unchecked.
+- Summary updates automatically.
+
+### History
+- All challenge days appear in history.
+- Historical task states remain unchanged when browsing old dates.
+- Selecting a historical day opens its original tasks.
+
+### Storage
+- Data persists after closing the application.
+- Data persists after restarting the browser.
+- Export and import work correctly.
+
+### PWA
+- Application can be installed on Android.
+- Application works offline after caching.
+- GitHub Pages deployment works.
+- Different phone sizes are supported.
+- No horizontal overflow or clipped content.
+
+---
+
+# FINAL DESIGN AND PRODUCT VISION
+
+LockIn should be a minimalist, beautiful, functional productivity desk display.
+
+The main screen should focus on only three things:
+
+1. A beautiful live digital clock.
+2. A monthly calendar.
+3. The selected day's assigned tasks.
+
+Settings should contain all secondary features:
+
+- Challenge customization.
+- Summary.
+- History.
+- Image-based task upload.
+- Data backup.
+
+Use a pure black background, soft mint-green accents, clean typography and subtle animations.
+
+Do not add unnecessary features.
+
+The final application must be functional, responsive, reliable and easy to use.
+
+**Build LockIn as a complete application, not just a design mockup.**
