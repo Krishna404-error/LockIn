@@ -3,3 +3,56 @@
 @media(max-width:760px){.home{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px}.clock{font-size:clamp(56px,12vw,92px)}.left-stack{min-height:380px}.calendar{padding:17px}.daily-head{align-items:flex-start;gap:10px}.daily-head h2{max-width:200px}.task-row{gap:8px}.task-copy span{font-size:12px}.stats-grid{grid-template-columns:repeat(2,1fr)}.history-row{grid-template-columns:.6fr 1.4fr 1fr 1fr;}.history-row span:nth-of-type(4),.history-row span:nth-of-type(5){display:none}}
 @media(max-width:560px){.home{display:flex;flex-direction:column;gap:15px;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}.left-stack{position:static;height:auto;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px}.brand{grid-column:1/-1;margin:0 0 7px;font-size:14px}.weekday{font-size:17px}.today-date{font-size:12px}.clock{grid-column:2;grid-row:2/5;font-size:clamp(54px,16vw,80px);margin:0;align-self:center}.ampm{grid-column:1;grid-row:4;margin:2px 0 0;font-size:10px}.challenge-stamp{margin-top:12px;padding-top:10px;grid-column:1/-1}.right-stack{max-width:none}.top-actions{height:28px;margin-bottom:6px}.calendar{padding:16px}.dates button{width:clamp(32px,9vw,43px);height:clamp(32px,9vw,43px)}.daily{padding-top:24px}.settings-page{padding:18px}.settings-top h1{font-size:18px}.settings-tabs{gap:23px}.challenge-form{grid-template-columns:1fr}.history-row{grid-template-columns:.6fr 1.5fr 1fr 15px;font-size:10px}.preview-row{grid-template-columns:60px minmax(55px,1fr) 74px 55px 25px;gap:4px}.preview-row input,.preview-row select{padding:7px 5px;font-size:10px}.backup-actions{flex-wrap:wrap}}
 @media(max-width:350px){.clock{font-size:49px}.home{padding-left:12px;padding-right:12px}.history-row{grid-template-columns:.5fr 1.3fr 1fr 15px}}
+
+/* Let mobile browser chrome and safe areas define the usable viewport. */
+body{min-height:100dvh;overflow-x:hidden}
+.home{min-height:100dvh}
+.left-stack,.right-stack,.calendar{min-width:0}
+.dates button{max-width:100%}
+@media (orientation:landscape) and (max-height:600px){
+  :root{--pad:clamp(9px,2.2vh,18px)}
+  .home{min-height:100dvh;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(12px,3vw,34px);padding:var(--pad);padding-top:max(var(--pad),env(safe-area-inset-top));padding-bottom:max(var(--pad),env(safe-area-inset-bottom));align-items:start}
+  .left-stack{position:sticky;top:var(--pad);height:calc(100dvh - 2 * var(--pad));min-height:0;justify-content:center;overflow:hidden}
+  .brand{font-size:clamp(13px,2.5vh,18px);margin-bottom:clamp(12px,3vh,25px)}
+  .weekday{font-size:clamp(16px,4vh,25px)}
+  .today-date{font-size:clamp(11px,2.4vh,15px)}
+  .clock{gap:clamp(5px,1.5vh,12px);font-size:clamp(38px,min(15vw,19vh),86px);margin-top:clamp(8px,2vh,17px)}
+  .ampm{font-size:clamp(9px,2vh,13px);margin-top:6px}
+  .challenge-stamp{margin-top:auto;padding-top:clamp(7px,1.6vh,13px);column-gap:8px;row-gap:3px}
+  .challenge-stamp>span,.eyebrow,.calendar-head small,.daily-head small{font-size:9px}
+  .challenge-stamp strong{font-size:clamp(15px,4vh,20px)}
+  .challenge-stamp em{font-size:11px}
+  .right-stack{max-width:none;margin:0}
+  .top-actions{height:clamp(22px,5vh,30px);margin-bottom:2px}
+  .top-actions button{padding:2px 4px;font-size:12px}
+  .calendar{padding:clamp(8px,2vh,14px)}
+  .calendar-head h2{font-size:clamp(15px,3.5vh,20px);margin-top:4px}
+  .month-actions button{width:28px;height:28px}
+  .weekdays{margin-top:clamp(8px,2vh,14px);font-size:10px}
+  .dates{margin-top:3px;row-gap:0}
+  .dates button{width:clamp(22px,min(6.4vw,7.5vh),35px);height:clamp(22px,min(6.4vw,7.5vh),35px);font-size:clamp(10px,2.5vh,13px)}
+  .dates button i{width:3px;height:3px;bottom:2px;left:calc(50% - 1.5px)}
+  .calendar-foot{margin-top:6px;padding-top:6px;font-size:10px}
+  .daily{padding:clamp(14px,3vh,22px) 0}
+  .daily-head{margin-bottom:12px}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:760px){
+  .home{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(8px,2vw,18px)}
+  .clock{font-size:clamp(36px,min(14vw,18vh),70px)}
+  .calendar{padding:clamp(7px,1.7vh,11px)}
+  .dates button{width:clamp(21px,min(6vw,7vh),31px);height:clamp(21px,min(6vw,7vh),31px)}
+}
+@media (orientation:portrait) and (max-width:560px){
+  .home{min-height:100dvh;gap:clamp(10px,2.5vh,17px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .left-stack{min-width:0}
+  .clock{font-size:clamp(50px,15vw,78px)}
+  .right-stack{min-width:0}
+  .calendar{padding:clamp(12px,4vw,17px)}
+  .dates button{width:clamp(29px,8.5vw,42px);height:clamp(29px,8.5vw,42px)}
+}
+@media (max-width:380px){
+  .top-actions{margin-right:-4px}
+  .calendar-head h2{font-size:clamp(15px,5vw,19px)}
+  .settings-tabs{gap:clamp(14px,5vw,22px)}
+  .settings-top{grid-template-columns:auto 1fr auto;gap:8px}
+}
